@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variedad de niño</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pZc1e5ZxFMEfCXWFXPa8hhtyw0Q7AS2iPsOWzxNjVjKaM0Uu9IjG6NQq4SILBM7Intl7rO07FstM6s6Y3yP0hA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="stile.css">
+</header>
+<body>
+    
+
+  <header class="header">
+    <div class="header-left">
+      <a href="index.html" class="logo">Yvory & Ly.</a>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Navegación principal">
+      <a href="Niño.html" class="nav-link ">niño</a>
+      <a href="niña.html" class="nav-link">niña</a>
+     
+      <a href="zapatos.html" class="nav-link">zapatos</a>
+      <a href="Zapatillas.html" class="nav-link active">Zapatillas de niña</a>
+      <a href="parte intimo.html" class="nav-link">Contacto</a>
+    </nav>
+    <div class="header-right">
+      <a href="Variedades.html" class="btn-primary header-cta">Ver Variedades</a>
+      <button id="btn-cart" class="icon-btn cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Abrir carrito">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+   <div class="cart-panel" id="cartPanel" aria-hidden="true" role="region" aria-label="Carrito de compras" tabindex="-1">
+    <button class="close" id="close-cart" aria-label="Cerrar carrito">✖</button>
+
+
+    
+    <h4>Tu carrito</h4>
+
+    <!-- Tabla de carrito (conservada del markup original) -->
+    <table id="lista-carrito">
+      <thead>
+        <tr>
+          <th>imagen</th>
+          <th>producto</th>
+          <th>precio</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="lista-carrito-body"></tbody>
+    </table>
+
+    <div class="cart-footer">
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <div class="cart-actions">
+        <button id="vaciar-carrito" class="btn pink">Vaciar carrito</button>
+        <button id="checkout-btn" class="btn blue">Pagar</button>
+      </div>
+    </div>
+
+    <hr>
+
+    <h5>Pago seguro</h5>
+    <form id="payment-form" class="payment-form hidden" aria-hidden="true">
+      <label for="card-name">Nombre en la tarjeta</label>
+      <input id="card-name" name="card-name" type="text" autocomplete="name" required>
+
+      <label for="card-number">Número de tarjeta</label>
+      <input id="card-number" name="card-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required>
+      <div id="card-errors" role="alert" aria-live="assertive" style="color:#b91c1c;margin-top:6px"></div>
+
+      <div class="row">
+        <div class="col">
+          <label for="card-exp">Expiración (MM/AA)</label>
+          <input id="card-exp" name="card-exp" placeholder="MM/AA" required>
+        </div>
+        <div class="col">
+          <label for="card-cvc">CVC</label>
+          <input id="card-cvc" name="card-cvc" inputmode="numeric" maxlength="4" placeholder="123" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="cancel-payment" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" id="confirm-payment" class="btn btn-primary">Pagar</button>
+      </div>
+      <div id="payment-status" class="payment-status" aria-live="polite"></div>
+    </form>
+  </div>
+
+
+
+
+<section class="categories container" id="ofertas-destacadas">
+    <div class="section-header">
+      <span class="eyebrow">Ofertas</span>
+      <h2>Ofertas destacadas</h2>
+      <p>Algunos artículos seleccionados en promoción para que los veas desde el inicio.</p>
+    </div>
+    <div class="categories-grid">
+      <article class="category-card">
+        <img src="images/image copy 68.png" alt="Enterizo de oferta">
+        <h3>Enterizo suave</h3>
+        <p>Oferta especial con descuento en temporada.</p>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$350</span>
+        </div>
+        <p class="stock">Solo quedan 6 unidades</p>
+        <button class="btn-primary agregar-carrito" data-id="enterizo-suave" data-name="Enterizo suave" data-price="350" data-image="images/image copy 68.png">Agregar al carrito</button>
+      </article>
+      <article class="category-card">
+        <img src="images/image copy 64.png" alt="Conjunto deportivo oferta">
+        <h3>Conjunto deportivo</h3>
+        <p>Primeras unidades en oferta.</p>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$500</span>
+        </div>
+        <p class="stock">¡Agotándose!</p>
+        <button class="btn-primary agregar-carrito" data-id="conjunto-deportivo" data-name="Conjunto deportivo" data-price="500" data-image="images/image copy 64.png">Agregar al carrito</button>
+      </article>
+      <article class="category-card">
+        <img src="images/image copy 61.png" alt="Vestido oferta">
+        <h3>Vestido clásico</h3>
+        <p>Precio especial solo por tiempo limitado.</p>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$400</span>
+        </div>
+        <p class="stock">Disponible</p>
+        <button class="btn-primary agregar-carrito" data-id="vestido-clasico" data-name="Vestido clásico" data-price="400" data-image="images/image copy 61.png">Agregar al carrito</button>
+      </article>
+       <article class="category-card">
+        <img src="images/image copy 22.png" alt="Vestido oferta">
+        <h3>Vestido clásico</h3>
+        <p>Precio especial solo por tiempo limitado.</p>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$400</span>
+        </div>
+        <p class="stock">Disponible</p>
+        <button class="btn-primary agregar-carrito" data-id="vestido-clasico2" data-name="Vestido clásico" data-price="400" data-image="images/image copy 22.png">Agregar al carrito</button>
+      </article>
+       <article class="category-card">
+        <img src="images/image copy 25.png" alt="Vestido oferta">
+        <h3>Vestido clásico</h3>
+        <p>Precio especial solo por tiempo limitado.</p>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$400</span>
+        </div>
+        <p class="stock">Disponible</p>
+        <button class="btn-primary agregar-carrito" data-id="vestido-clasico3" data-name="Vestido clásico" data-price="400" data-image="images/image copy 25.png">Agregar al carrito</button>
+      </article>
+    </div>
+  </section>
+
+
+ 
+
+    <section class="category-menu container">
+      <div class="category-menu-inner">
+        <a href="niña.html" class="nav-link">Niña</a>
+      <a href="Niño.html" class="nav-link active">Niño</a>
+     <a href="productos.html" class="nav-link">productos </a>
+      <a href="Zapatillas.html" class="nav-link">zapatillas de niñas</a>
+      <a href="zapatos.html" class="nav-link">Zapatis de niño</a>
+      <a href="parte intimo.html" class="nav-link">parte intimo de bebes</a>
+        
+      </div>
+    </section>
+
+     <section class="featured-products container">
+    <div class="section-header">
+      <span class="eyebrow">Favoritos</span>
+      <h2>Productos más pedidos</h2>
+      <p>Las piezas perfectas para regalar o vestir cada día con comodidad.</p>
+    </div>
+    <div class="products-grid">
+      <article class="product-card" data-category="conjuntos">
+        <img src="images/image copy 61.png" alt="Conjunto rosa">
+        <h3>Conjunto</h3>
+        <p class="price">$850</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="rosa">Agregar al carrito</button>
+          <button class="btn-options" data-product="rosa">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 64.png" alt="Enterizo azul">
+        <h3>Enterizo</h3>
+        <p class="price">$720</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="azul">Agregar al carrito</button>
+          <button class="btn-options" data-product="azul">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 65.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="zapatos-nino">
+        <img src="images/image copy 81.png" alt="Tenis cómodos">
+        <h3>Tenis cómodos</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="azul">Agregar al carrito</button>
+          <button class="btn-options" data-product="azul">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="zapatos-nino">
+        <img src="images/image copy 82.png" alt="Tenis cómodos">
+        <h3>Tenis cómodos</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="azul">Agregar al carrito</button>
+          <button class="btn-options" data-product="azul">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="panales">
+        <img src="images/image copy 83.png" alt="Cuna">
+        <h3>Cuna perfecta para tu bebé</h3>
+        <p class="price">$5000</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="cuna">Agregar al carrito</button>
+          <button class="btn-options" data-product="cuna">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="zapatos-nina">
+        <img src="images/image copy 80.png" alt="Carrito rosado">
+        <h3>Carrito rosado</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="carrito">Agregar al carrito</button>
+          <button class="btn-options" data-product="carrito">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="pantalones">
+        <img src="images/image copy 88.png" alt="Pantalón">
+        <h3>Pantalón</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="pantalon">Agregar al carrito</button>
+          <button class="btn-options" data-product="pantalon">Ver más</button>
+        </div>
+      </article>
+       <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 24.png" alt="Vestidos">
+        <h3>Vestidos</h3>
+        <p class="price">$500</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="vestidos">Agregar al carrito</button>
+          <button class="btn-options" data-product="vestidos">Ver más</button>
+        </div>
+      </article>
+       <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 25.png" alt="Vestido">
+        <h3>Vestido</h3>
+        <p class="price">$700</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="vestido">Agregar al carrito</button>
+          <button class="btn-options" data-product="vestido">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 67.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral2">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral2">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 68.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral3">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral3">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 20.png" alt="Vestido floral">
+       <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral4">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral4">Ver más</button>
+        </div>
+      </article>
+<article class="product-card" data-category="vestidos">
+        <img src="images/image copy 21.png" alt="Vestido floral">
+       <h3>Vestido</h3>
+        <p class="price">$900</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="vestido2">Agregar al carrito</button>
+          <button class="btn-options" data-product="vestido2">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="vestidos">
+        <img src="images/image copy 22.png" alt="Enterizo">
+       <h3>Enterizo</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="enterizo2">Agregar al carrito</button>
+          <button class="btn-options" data-product="enterizo2">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card" data-category="conjuntos">
+        <img src="images/image copy 9.png" alt="Conjunto">
+        <h3>Conjunto</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="conjunto2">Agregar al carrito</button>
+          <button class="btn-options" data-product="conjunto2">Ver más</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="conjuntos">
+        <img src="images/image copy 11.png" alt="Conjunto">
+        <h3>Conjunto</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="conjunto3">Agregar al carrito</button>
+          <button class="btn-options" data-product="conjunto3">Ver más</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div id="productModal" class="modal" role="dialog" aria-label="Opciones de producto" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeProduct" aria-label="Cerrar opciones">✕</button>
+      <h2>Opciones de Producto</h2>
+      <div id="product-options">
+        <h3>Tallas disponibles:</h3>
+        <div class="size-options">
+          <button class="size-btn">3-6 meses</button>
+          <button class="size-btn">6-12 meses</button>
+          <button class="size-btn">1-2 años</button>
+          <button class="size-btn">2-3 años</button>
+        </div>
+        <h3>Colores disponibles:</h3>
+        <div class="color-options">
+          <button class="color-btn" style="background-color: pink;">Rosa</button>
+          <button class="color-btn" style="background-color: blue;">Azul</button>
+          <button class="color-btn" style="background-color: green;">Verde</button>
+          <button class="color-btn" style="background-color: yellow;">Amarillo</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="addToCartBtn" class="btn blue">Agregar al carrito</button>
+        <button id="cancelProduct" class="btn pink">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-content container">
+      <div class="footer-section">
+        <h4>Yvory & Ly</h4>
+        <p>Accesorios delicados y prácticos para el mundo infantil.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces rápidos</h4>
+        <a href="indext.html">Inicio</a>
+        <a href="categorias.html">Categorías</a>
+        <a href="ofertas.html">Ofertas</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <a href="contact.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+ 
+</body>
+ 
+
+
+</html>

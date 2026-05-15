@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información - Yvory & Ly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pZc1e5ZxFMEfCXWFXPa8hhtyw0Q7AS2iPsOWzxNjVjKaM0Uu9IjG6NQq4SILBM7Intl7rO07FstM6s6Y3yP0hA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="indext.html" class="logo">Yvory & Ly.</a>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Navegación principal">
+      <a href="indext.html" class="nav-link">Inicio</a>
+      <a href="Variedades.html" class="nav-link">Variedades</a>
+      <a href="niña.html" class="nav-link">Niña</a>
+      <a href="niño.html" class="nav-link">Niño</a>
+      <a href="productos.html" class="nav-link">productos</a>
+      <a href="zapatos.html" class="nav-link">zapatos</a>
+      <a href="Zapatillas.html" class="nav-link">zapatillas</a>
+      <a href="ofertas.html" class="nav-link">Ofertas</a>
+      <a href="contact.html" class="nav-link">Contacto</a>
+    </nav>
+    <div class="header-right">
+      <a href="Variedades.html" class="btn-primary header-cta">Ver variedades</a>
+      <button id="btn-cart" class="icon-btn cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Abrir carrito">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cart-panel" id="cartPanel" aria-hidden="true" role="region" aria-label="Carrito de compras" tabindex="-1">
+    <button class="close" id="close-cart" aria-label="Cerrar carrito">✖</button>
+    <h4>Tu carrito</h4>
+    <table id="lista-carrito">
+      <thead>
+        <tr>
+          <th>imagen</th>
+          <th>producto</th>
+          <th>precio</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="lista-carrito-body"></tbody>
+    </table>
+    <div class="cart-footer">
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <div class="cart-actions">
+        <button id="vaciar-carrito" class="btn pink">Vaciar carrito</button>
+        <button id="checkout-btn" class="btn blue">Pagar</button>
+      </div>
+    </div>
+    <hr>
+    <h5>Pago seguro</h5>
+    <form id="payment-form" class="payment-form hidden" aria-hidden="true">
+      <label for="card-name">Nombre en la tarjeta</label>
+      <input id="card-name" name="card-name" type="text" autocomplete="name" required>
+      <label for="card-number">Número de tarjeta</label>
+      <input id="card-number" name="card-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required>
+      <div id="card-errors" role="alert" aria-live="assertive" style="color:#b91c1c;margin-top:6px"></div>
+      <div class="row">
+        <div class="col">
+          <label for="card-exp">Expiración (MM/AA)</label>
+          <input id="card-exp" name="card-exp" placeholder="MM/AA" required>
+        </div>
+        <div class="col">
+          <label for="card-cvc">CVC</label>
+          <input id="card-cvc" name="card-cvc" inputmode="numeric" maxlength="4" placeholder="123" required>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancel-payment" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" id="confirm-payment" class="btn btn-primary">Pagar</button>
+      </div>
+      <div id="payment-status" class="payment-status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content container">
+        <div class="hero-txt">
+          <span class="eyebrow">Información</span>
+          <h1>Todo lo que debes saber sobre Yvory & Ly</h1>
+          <p>Descubre nuestra forma de trabajar, envíos, cambios y la calidad de cada prenda que creamos para tu bebé.</p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn-primary">Contáctanos</a>
+            <a href="#detalles" class="btn-secondary">Ver detalles</a>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    <section class="info-section container" id="detalles">
+      <div class="section-header">
+        <span class="eyebrow">Detalles de la página</span>
+        <h2>Conoce nuestra tienda y cómo trabajamos</h2>
+        <p>En Yvory & Ly nos preocupamos por ofrecer ropa infantil con telas seguras, envíos rápidos y un servicio amable.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Sobre nosotros</h4>
+          <p>Somos una tienda dedicada a ropa infantil con diseños delicados, materiales suaves y estilo moderno para bebés, niñas y niños.</p>
+        </div>
+        <div class="info-card">
+          <h4>Envíos</h4>
+          <p>Ofrecemos envíos a todo el país con seguimiento. Los envíos estándar llegan en 3-5 días hábiles y hay envío gratis en pedidos superiores a $1000.</p>
+        </div>
+        <div class="info-card">
+          <h4>Devoluciones</h4>
+          <p>Recibimos devoluciones dentro de 30 días si los productos están en perfectas condiciones. También realizamos cambios por talla o modelo.</p>
+        </div>
+        <div class="info-card">
+          <h4>Calidad</h4>
+          <p>Utilizamos telas suaves, resistentes y seguras para la piel infantil. Cada prenda está diseñada pensando en comodidad y durabilidad.</p>
+        </div>
+        <div class="info-card">
+          <h4>Atención al cliente</h4>
+          <p>Puedes escribirnos por WhatsApp, correo o el formulario de contacto. Estamos para ayudarte a elegir el mejor conjunto.</p>
+        </div>
+        <div class="info-card">
+          <h4>Preguntas frecuentes</h4>
+          <p>Resolvemos dudas sobre tallas, envíos y cuidados. Si no encuentras la respuesta, contáctanos directamente.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-content container">
+      <div class="footer-section">
+        <h4>Yvory & Ly</h4>
+        <p>Pantalones con diseño pensado para niños activos.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces</h4>
+        <a href="indext.html">Inicio</a>
+        <a href="categorias.html">Categorías</a>
+        <a href="ofertas.html">Ofertas</a>
+      </div>
+      <div class="footer-section">
+        <h4>Atención</h4>
+        <a href="contact.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

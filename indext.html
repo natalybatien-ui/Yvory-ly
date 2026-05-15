@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pZc1e5ZxFMEfCXWFXPa8hhtyw0Q7AS2iPsOWzxNjVjKaM0Uu9IjG6NQq4SILBM7Intl7rO07FstM6s6Y3yP0hA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="Variedades.html" class="nav-link">Variedades</a>
+        <a href="niña.html" class="nav-link">Niña</a>
+        <a href="Niño.html" class="nav-link">Niño</a>
+        <a href="productos.html" class="nav-link">Productos</a>
+        <a href="parte intimo.html" class="nav-link">Parte íntima</a>
+        <a href="ofertas.html" class="nav-link">Ofertas</a>
+        <a href="informacion.html" class="nav-link">Información</a>
+        <a href="contact.html" class="nav-link">Contacto</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <div class="auth-form">
+        <input type="search" id="search-input" placeholder="Buscar..." aria-label="Buscar productos">
+        <button id="login-btn">Iniciar sesión</button>
+      </div>
+      <a href="Variedades.html" class="btn-primary header-cta">Ver variedades</a>
+      <button id="btn-cart" class="icon-btn cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Abrir carrito">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+  <div class="cart-panel" id="cartPanel" aria-hidden="true" role="region" aria-label="Carrito de compras" tabindex="-1">
+    <button class="close" id="close-cart" aria-label="Cerrar carrito">✖</button>
+    <h4>Tu carrito</h4>
+
+    <table id="lista-carrito">
+      <thead>
+        <tr>
+          <th>imagen</th>
+          <th>producto</th>
+          <th>precio</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="lista-carrito-body"></tbody>
+    </table>
+
+    <div class="cart-footer">
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <div class="cart-actions">
+        <button id="vaciar-carrito" class="btn pink">Vaciar carrito</button>
+        <button id="checkout-btn" class="btn blue">Pagar</button>
+      </div>
+    </div>
+
+    <hr>
+
+    <h5>Pago seguro</h5>
+    <form id="payment-form" class="payment-form hidden" aria-hidden="true">
+      <label for="card-name">Nombre en la tarjeta</label>
+      <input id="card-name" name="card-name" type="text" autocomplete="name" required>
+
+      <label for="card-number">Número de tarjeta</label>
+      <input id="card-number" name="card-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required>
+      <div id="card-errors" role="alert" aria-live="assertive" style="color:#b91c1c;margin-top:6px"></div>
+
+      <div class="row">
+        <div class="col">
+          <label for="card-exp">Expiración (MM/AA)</label>
+          <input id="card-exp" name="card-exp" placeholder="MM/AA" required>
+        </div>
+        <div class="col">
+          <label for="card-cvc">CVC</label>
+          <input id="card-cvc" name="card-cvc" inputmode="numeric" maxlength="4" placeholder="123" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="cancel-payment" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" id="confirm-payment" class="btn btn-primary">Pagar</button>
+      </div>
+      <div id="payment-status" class="payment-status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <!-- Modal de Login -->
+  <div id="loginModal" class="modal" role="dialog" aria-label="Iniciar sesión o registrarse" aria-hidden="true">
+    <div class="modal-content login-modal-content">
+      <button class="modal-close" id="closeLogin" aria-label="Cerrar login">✕</button>
+      
+      <div class="login-tabs">
+        <button class="login-tab active" id="tab-login">Iniciar sesión</button>
+        <button class="login-tab" id="tab-register">Registrarse</button>
+      </div>
+      <!-- Formulario de Login -->
+      <form id="login-form" class="login-form active">
+        <h2>Bienvenido de vuelta</h2>
+        <label for="login-email">Correo electrónico</label>
+        <input id="login-email" name="email" type="email" placeholder="tu@correo.com" required>
+
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" name="password" type="password" placeholder="Tu contraseña" required>
+
+        <button type="submit" class="btn blue" style="width:100%;margin-top:1rem;">Iniciar sesión</button>
+        <p class="login-helper"><a href="#" class="link">¿Olvidaste tu contraseña?</a></p>
+        <div id="login-status" class="login-status" aria-live="polite"></div>
+      </form>
+      <!-- Formulario de Registro -->
+      <form id="register-form" class="login-form">
+        <h2>Crear una cuenta</h2>
+        <label for="register-name">Nombre completo</label>
+        <input id="register-name" name="name" type="text" placeholder="Tu nombre" required>
+
+        <label for="register-email">Correo electrónico</label>
+        <input id="register-email" name="email" type="email" placeholder="tu@correo.com" required>
+
+        <label for="register-password">Contraseña</label>
+        <input id="register-password" name="password" type="password" placeholder="Crea una contraseña" required>
+
+        <label for="register-password-confirm">Confirmar contraseña</label>
+        <input id="register-password-confirm" name="password-confirm" type="password" placeholder="Confirma tu contraseña" required>
+
+        <button type="submit" class="btn blue" style="width:100%;margin-top:1rem;">Crear cuenta</button>
+        <div id="register-status" class="login-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+<section class="hero-banner">
+    <div class="hero-content">
+      <span class="hero-badge">✨ Bienvenido a Yvory & Ly.</span>
+      <h1 class="hero-title">Moda Infantil Premium</h1>
+      <p class="hero-description">Diseños suaves y llenos de ternura para los momentos especiales de tus pequeños</p>
+      <div class="hero-cta-group">
+        <a href="#productos" class="btn-primary hero-btn">Explorar colección</a>
+        <a href="#ofertas-destacadas" class="btn-secondary hero-btn">Ver ofertas</a>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <img src="images/image copy 61.png" alt="Ropa de bebé - Moda infantil" class="hero-image">
+    </div>
+    <div class="hero-decorative">
+      <div class="decoration-circle decoration-1"></div>
+      <div class="decoration-circle decoration-2"></div>
+      <div class="decoration-circle decoration-3"></div>
+    </div>
+  </section>
+   <h1>Destacados</h1>
+  <div class="carrusel container">
+  <div class="carrusel-container" id="carrusel">
+    <img src="images/image copy 90.png" alt="">
+    <img src="images/image copy 91.png" alt="">
+    <img src="images/image copy 92.png" alt="">
+    <img src="images/image copy 93.png" alt="">
+    <img src="images/image copy 83.png" alt="">
+    <img src="images/image copy 84.png" alt="">
+    <img src="images/image copy 2.png" alt="">
+    <img src="images/image copy 3.png" alt="">
+    <img src="images/image copy 4.png" alt="">
+    <img src="images/image copy 5.png" alt="">
+    <img src="images/image copy 90.png" alt="">
+    <img src="images/image copy 42.png" alt="">
+    <img src="images/image copy 85.png" alt="">
+    <img src="images/image copy 86.png" alt="">
+    <img src="images/image copy 87.png" alt="">
+    <img src="images/image copy 88.png" alt="">
+    <img src="images/image copy 89.png" alt="">
+    <img src="images/image copy 90.png" alt="">
+    <img src="images/image copy 91.png" alt="">
+    <img src="images/image copy 92.png" alt="">
+    <img src="images/image copy 93.png" alt="">
+    <img src="images/image copy 9.png" alt="">
+    <img src="images/image copy 11.png" alt="">
+    <img src="images/image copy 12.png" alt="">
+    <img src="images/image copy 14.png" alt="">
+    <img src="images/image copy 15.png" alt="">
+    <img src="images/image copy 16.png" alt="">
+    <img src="images/image copy 17.png" alt="">
+    <img src="images/image copy 18.png" alt="">
+  </div>
+</div>
+<main>
+  <section class="categories container" id="ofertas-destacadas">
+    <div class="section-header">
+      <span class="eyebrow">Ofertas</span>
+      <h2>Ofertas destacadas</h2>
+      <p>Algunos artículos seleccionados en promoción para que los veas desde el inicio.</p>
+    </div>
+    <div class="categories-grid">
+      <article class="category-card">
+        <img src="images/image copy 68.png" alt="Enterizo de oferta">
+        <h3>Enterizo suave</h3>
+        <p>Oferta especial con descuento en temporada.</p>
+        <div class="rating">★★★★☆ (4.5)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: pink;"></span>
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: white;"></span>
+        </div>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$350</span>
+        </div>
+        <p class="stock">Solo quedan 6 unidades</p>
+        <div class="product-actions">
+          <button class="like-btn"><i class="far fa-heart"></i></button>
+          <button class="btn-primary agregar-carrito" data-id="enterizo-suave" data-name="Enterizo suave" data-price="350" data-image="images/image copy 68.png">Agregar al carrito</button>
+        </div>
+      </article>
+      <article class="category-card">
+        <img src="images/image copy 64.png" alt="Conjunto deportivo oferta">
+        <h3>Conjunto deportivo</h3>
+        <p>Primeras unidades en oferta.</p>
+        <div class="rating">★★★★☆ (4.2)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: green;"></span>
+          <span class="color-option" style="background-color: yellow;"></span>
+          <span class="color-option" style="background-color: gray;"></span>
+        </div>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$500</span>
+        </div>
+        <p class="stock">¡Agotándose!</p>
+        <div class="product-actions">
+          <button class="like-btn"><i class="far fa-heart"></i></button>
+          <button class="btn-primary agregar-carrito" data-id="conjunto-deportivo" data-name="Conjunto deportivo" data-price="55" data-image="images/image copy 64.png">Agregar al carrito</button>
+        </div>
+      </article>
+      <article class="category-card">
+        <img src="images/image copy 61.png" alt="Vestido oferta">
+        <h3>Vestido clásico</h3>
+        <p>Precio especial solo por tiempo limitado.</p>
+        <div class="rating">★★★★★ (5.0)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: pink;"></span>
+          <span class="color-option" style="background-color: purple;"></span>
+          <span class="color-option" style="background-color: white;"></span>
+        </div>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$400</span>
+        </div>
+        <p class="stock">Disponible</p>
+        <div class="product-actions">
+          <button class="like-btn"><i class="far fa-heart"></i></button>
+          <button class="btn-primary agregar-carrito" data-id="vestido-clasico" data-name="Vestido clásico" data-price="68" data-image="images/image copy 61.png">Agregar al carrito</button>
+        </div>
+      </article>
+       <article class="category-card">
+        <img src="images/image copy 22.png" alt="Vestido oferta">
+        <h3>Vestido clásico</h3>
+        <p>Precio especial solo por tiempo limitado.</p>
+        <div class="rating">★★★★☆ (4.5)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: red;"></span>
+          <span class="color-option" style="background-color: yellow;"></span>
+        </div>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$400</span>
+        </div>
+        <p class="stock">Disponible</p>
+        <div class="product-actions">
+          <button class="like-btn"><i class="far fa-heart"></i></button>
+          <button class="btn-primary agregar-carrito" data-id="vestido-clasico" data-name="Vestido clásico" data-price="68" data-image="images/image copy 61.png">Agregar al carrito</button>
+        </div>
+      </article>
+       <article class="category-card">
+        <img src="images/image copy 25.png" alt="Vestido oferta">
+        <h3>Vestido clásico</h3>
+        <p>Precio especial solo por tiempo limitado.</p>
+        <div class="rating">★★★★★ (4.8)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: green;"></span>
+          <span class="color-option" style="background-color: orange;"></span>
+          <span class="color-option" style="background-color: black;"></span>
+        </div>
+        <div class="price">
+          <del>$900</del> <span class="offer-price">$400</span>
+        </div>
+        <p class="stock">Disponible</p>
+        <div class="product-actions">
+          <button class="like-btn"><i class="far fa-heart"></i></button>
+          <button class="btn-primary agregar-carrito" data-id="vestido-clasico" data-name="Vestido clásico" data-price="68" data-image="images/image copy 61.png">Agregar al carrito</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="categories container" id="productos">
+    <div class="section-header">
+      <span class="eyebrow">Variedades</span>
+     
+      <p>Explora ropa y accesorios curados para bebés, niñas, niños y ocasiones especiales.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card">
+        <img src="images/image copy 61.png" alt="Categoría Niño">
+        <h3>Niño</h3>
+        <p>Conjuntos comodos para niños.</p>
+        <button class="btn-category" data-category="nino">Ver productos</button>
+      </div>
+      <div class="category-card">
+        <img src="images/image copy 64.png" alt="Categoría Niño">
+        <h3>Niña</h3>
+        <p>Vestidos, conjuntos llenos de color.</p>
+        <button class="btn-category" data-category="nina">Ver productos</button>
+      </div>
+      <div class="category-card">
+        <img src="images/image copy 65.png" alt="Categoría Tienda">
+        <h3>vestido</h3>
+        <p>vestiditos  para bebé.</p>
+        <button class="btn-category" data-category="tienda">Ver productos</button>
+      </div>
+      <div class="category-card">
+        <img src="images/image copy 67.png" alt="Categoría Ofertas">
+        <h3>Ofertas</h3>
+        <p>Promociones especiales para la temporada.</p>
+        <button class="btn-category" data-category="ofertas">Ver productos</button>
+      </div>
+      <div class="category-card">
+        <img src="images/image copy 68.png" alt="Categoría Ofertas">
+        <h3>Ofertas</h3>
+        <p>Promociones especiales para la temporada.</p>
+        <button class="btn-category" data-category="ofertas">Ver productos</button>
+      </div> 
+    </div>
+  </section>
+  <section class="featured-products container">
+    <div class="section-header">
+      <span class="eyebrow">Favoritos</span>
+      <h2>Productos más pedidos</h2>
+      <p>Las piezas perfectas para regalar o vestir cada día con comodidad.</p>
+    </div>
+    <div class="products-grid">
+      <article class="product-card">
+        <img src="images/image copy 61.png" alt="Conjunto rosa">
+        <h4>Conjunto rosa</h4>
+        <div class="rating">★★★★★ (5.0)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: pink;"></span>
+          <span class="color-option" style="background-color: lightpink;"></span>
+        </div>
+        <p class="price">$850</p>
+        <p class="description">Conjunto cómodo y elegante para niñas, perfecto para el día a día.</p>
+        <div class="product-actions">
+          <button class="like-btn"><i class="far fa-heart"></i></button>
+          <button class="btn-primary agregar-carrito" data-id="conjunto-rosa" data-name="Conjunto rosa" data-price="850" data-image="images/image copy 61.png">Agregar al carrito</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 64.png" alt="Enterizo azul">
+        <h4>Enterizo azul</h4>
+        <div class="rating">★★★★☆ (4.5)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: navy;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo versátil en azul, ideal para actividades infantiles.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="enterizo-azul" data-name="Enterizo azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 68.png" alt="Enterizo azul">
+        <h4>Enterizo azul clásico</h4>
+        <div class="rating">★★★★☆ (4.2)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: lightblue;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo clásico en azul, cómodo y moderno para bebés.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="enterizo-azul-clasico" data-name="Enterizo azul clásico" data-price="720" data-image="images/image copy 68.png">Agregar al carrito</button></div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 65.png" alt="Vestido floral">
+        <h4>Vestido floral</h4>
+        <div class="rating">★★★★★ (4.8)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: white;"></span>
+          <span class="color-option" style="background-color: beige;"></span>
+          <span class="color-option" style="background-color: lightblue;"></span>
+        </div>
+        <p class="price">$980</p>
+        <p class="description">Vestido floral encantador, perfecto para ocasiones especiales.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="floral" data-name="floral" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+           <article class="product-card">
+        <img src="images/image copy 70.png" alt="Enterizo azul">
+        <h4>Enterizo azul deportivo</h4>
+        <div class="rating">★★★★☆ (4.0)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: red;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo deportivo en azul, cómodo para juegos y actividades.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 67.png" alt="Enterizo ">
+        <h4>Enterizo casual</h4>
+        <div class="rating">★★★☆☆ (3.5)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: gray;"></span>
+          <span class="color-option" style="background-color: black;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo casual en tonos neutros, versátil para el día a día.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article> 
+      <article class="product-card">
+        <img src="images/image copy 90.png" alt="Vestido floral">
+        <h4>Vestido floral elegante</h4>
+        <div class="rating">★★★★★ (4.9)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: pink;"></span>
+          <span class="color-option" style="background-color: lightpink;"></span>
+        </div>
+        <p class="price">$980</p>
+        <p class="description">Vestido floral elegante, ideal para eventos formales.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="floral" data-name="floral" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 80.png" alt="Enterizo azul">
+        <h4>Enterizo azul moderno</h4>
+        <div class="rating">★★★★☆ (4.3)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: green;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo moderno en azul, cómodo y a la moda para bebés.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 71.png" alt="Enterizo azul">
+        <h4>Enterizo azul navy</h4>
+        <div class="rating">★★★★☆ (4.1)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: navy;"></span>
+          <span class="color-option" style="background-color: lightblue;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo en azul navy, práctico y elegante para niños.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 69.png" alt="Enterizo azul">
+        <h4>Enterizo azul blanco</h4>
+        <div class="rating">★★★★☆ (4.6)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: white;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo en azul con blanco, fresco y cómodo para bebés.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 73.png" alt="Enterizo azul">
+        <h4>Enterizo azul gris</h4>
+        <div class="rating">★★★★☆ (4.4)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: gray;"></span>
+          <span class="color-option" style="background-color: darkgray;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo en azul gris, versátil para cualquier ocasión.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 74.png" alt="Enterizo azul">
+        <h4>Enterizo azul beige</h4>
+        <div class="rating">★★★★☆ (4.7)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: blue;"></span>
+          <span class="color-option" style="background-color: beige;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo en azul beige, suave y cómodo para bebés.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+            <article class="product-card">
+        <img src="images/image copy 72.png" alt="Enterizo azul">
+        <h4>Enterizo azul navy rojo</h4>
+        <div class="rating">★★★★☆ (4.5)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: navy;"></span>
+          <span class="color-option" style="background-color: red;"></span>
+        </div>
+        <p class="price">$720</p>
+        <p class="description">Enterizo en azul navy con rojo, divertido y práctico.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="azul" data-name="azul" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 91.png" alt="Vestido floral">
+        <h4>Vestido floral premium</h4>
+        <div class="rating">★★★★★ (5.0)</div>
+        <div class="colors">
+          <span class="color-option" style="background-color: white;"></span>
+          <span class="color-option" style="background-color: beige;"></span>
+          <span class="color-option" style="background-color: lightblue;"></span>
+        </div>
+        <p class="price">$980</p>
+        <p class="description">Vestido floral premium, lujoso y cómodo para ocasiones especiales.</p>
+        <div class="product-actions"><button class="like-btn"><i class="far fa-heart"></i></button><button class="btn-primary agregar-carrito" data-id="floral" data-name="floral" data-price="720" data-image="images/image copy 64.png">Agregar al carrito</button></div>
+      </article>
+    </div>
+  </section>
+  <section class="best-sellers container">
+    <div class="section-header">
+      <span class="eyebrow">Lo más vendido</span>
+      <h2>Productos más vendidos</h2>
+      <p>Descubre los favoritos de nuestros clientes, seleccionados por calidad y diseño.</p>
+    </div>
+    <div class="featured-grid">
+        <article class="featured-card">
+          <img src="images/image copy 61.png" alt="Conjunto premium">
+          <h3>Conjunto Premium</h3>
+          <p class="price">$950</p>
+          <p class="description">Conjunto premium de alta calidad, ideal para ocasiones especiales.</p>
+          <button class="btn-options" data-product="premium1">Ver detalles</button>
+        </article>
+        <article class="featured-card">
+          <img src="images/image copy 64.png" alt="Enterizo elegante">
+          <h3>Enterizo Elegante</h3>
+          <p class="price">$820</p>
+          <p class="description">Enterizo elegante y cómodo, perfecto para eventos formales.</p>
+          <button class="btn-options" data-product="elegante1">Ver detalles</button>
+        </article>
+        <article class="featured-card">
+          <img src="images/image copy 65.png" alt="Vestido floral">
+          <h3>Vestido floral</h3>
+          <p class="price">$1050</p>
+          <p class="description">Vestido floral delicado, ideal para primavera y comodidad.</p>
+          <button class="btn-options" data-product="floral1">Ver detalles</button>
+        </article>
+        <article class="featured-card">
+          <img src="images/image copy 90.png" alt="pantalon de tela">
+          <h3>Pantalon de Tela</h3>
+          <p class="price">$780</p>
+          <p class="description">Pantalón de tela resistente, cómodo para niños activos.</p>
+          <button class="btn-options" data-product="algodon1">Ver detalles</button>
+        </article>
+        <article class="featured-card">
+          <img src="images/image copy 91.png" alt="pantalon ">
+          <h3>pantalon </h3>
+          <p class="price">$890</p>
+          <p class="description">Pantalón floreado, único y cómodo para niñas.</p>
+          <button class="btn-options" data-product="floreado1">Ver detalles</button>
+        </article>
+        <article class="featured-card">
+          <img src="images/image copy 92.png" alt="Conjunto delicado">
+          <h3>Conjunto Delicado</h3>
+          <p class="price">$920</p>
+          <p class="description">Conjunto delicado, perfecto para bebés sensibles y cómodos.</p>
+          <button class="btn-options" data-product="delicado1">Ver detalles</button>
+        </article>
+      </div>
+  </section>
+  <section class="why-choose-us container">
+    <div class="section-header">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2>¿Por qué elegirnos?</h2>
+      <p>Calidad, comodidad y diseño en cada prenda para que tu pequeño se vea y se sienta increíble.</p>
+    </div>
+    <div class="choose-grid">
+      <div class="choose-card">
+        <h4>Calidad superior</h4>
+        <p>Solo usamos telas suaves, seguras y duraderas pensadas para la piel de los bebés.</p>
+      </div>
+      <div class="choose-card">
+        <h4>Diseños únicos</h4>
+        <p>Estilos tiernos y modernos que hacen que cada conjunto sea especial.</p>
+      </div>
+      <div class="choose-card">
+        <h4>Envío rápido</h4>
+        <p>Procesamos tu pedido rápidamente y te lo entregamos con total seguridad.</p>
+      </div>
+    </div>
+  </section>
+</main>
+  <div id="infoModal" class="modal" role="dialog" aria-label="Información de Ministyle" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Cerrar modal">✕</button>
+      <h2>Acerca de Yvory & Ly</h2>
+      <p>En <strong>Yvory & Ly</strong>, nos dedicamos a proporcionar la mejor calidad en ropa infantil. Nuestros productos están diseñados con cuidado y amor para los más pequeños de la casa.</p>
+      
+      <h3>¿Por qué elegir Yvory & Ly?</h3>
+      <ul>
+        <li>✨ Telas suaves y cómodas</li>
+        <li>🎨 Diseños coloridos y modernos</li>
+        <li>💪 Durabilidad garantizada</li>
+        <li>🌿 Materiales sostenibles</li>
+        <li>📦 Envío rápido y seguro</li>
+      </ul>
+      <h3>Nuestra Misión</h3>
+      <p>Proporcionar ropa infantil de la más alta calidad que ayude a los niños a expresar su personalidad mientras se sienten cómodos y felices.</p>
+      <div class="modal-actions">
+        <button id="shopBtn" class="btn blue">Ir a comprar</button>
+        <button id="contactBtn" class="btn pink">Contactar</button>
+      </div>
+    </div>
+  </div>
+  <!-- Modal de Contacto -->
+  <div id="contactModal" class="modal" role="dialog" aria-label="Contacto" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeContact" aria-label="Cerrar contacto">✕</button>
+      <h2>Contacto</h2>
+      <p>Escríbenos y te responderemos lo antes posible. También puedes utilizar los datos de contacto abajo.</p>
+      <form id="contact-form">
+        <label for="contact-name">Nombre</label>
+        <input id="contact-name" name="name" type="text" required>
+        <label for="contact-email">Correo electrónico</label>
+        <input id="contact-email" name="email" type="email" required>
+        <label for="contact-message">Mensaje</label>
+        <textarea id="contact-message" name="message" rows="4" required></textarea>
+        <div class="modal-actions">
+          <button type="submit" class="btn blue">Enviar</button>
+          <button type="button" id="cancelContact" class="btn pink">Cancelar</button>
+        </div>
+        <div id="contact-status" aria-live="polite" style="margin-top:0.8rem;color:#2b2b2b"></div>
+      </form>
+      <hr>
+      <h3>Otros medios</h3>
+      <p>Teléfono: <strong>+829-482-5518</strong></p>
+      <p>Correo: <strong>hola@YvoryLy.com</strong></p>
+      <p>Dirección: <strong>Av. Ejemplo 123, Ciudad</strong></p>
+    </div>
+  </div>
+  <!-- Modal de detalle de categoría -->
+  <div id="categoryModal" class="modal" role="dialog" aria-label="Detalle de categoría" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeCategoryModal" aria-label="Cerrar categoría">✕</button>
+      <h2 id="category-title">Título</h2>
+      <div class="category-body">
+        <img id="category-image" src="images/image%20copy%2064.png" alt="" style="max-width:100%;border-radius:12px;margin-bottom:1rem">
+        <p id="category-desc">Descripción de la categoría.</p>
+        <ul id="category-highlights">
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button id="viewProductsBtn" class="btn blue">Ver productos</button>
+        <button id="closeCategoryBtn" class="btn pink">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  <!-- Confirmación de pedido (modal accesible) -->
+  <div id="order-confirmation" class="modal" role="dialog" aria-label="Confirmación de pedido" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="close-order-top" aria-label="Cerrar confirmación">✕</button>
+      <h2>Confirma tu pedido</h2>
+      <table class="order-table" style="width:100%;margin-top:1rem;border-collapse:collapse">
+        <thead><tr><th style="text-align:left">Producto</th><th>Cantidad</th><th style="text-align:right">Subtotal</th></tr></thead>
+        <tbody id="order-items-body"></tbody>
+      </table>
+      <p style="margin-top:1rem">Total: <strong id="order-total">$0.00</strong></p>
+      <div class="modal-actions">
+        <button id="confirm-order-btn" class="btn blue">Confirmar y pagar</button>
+        <button id="cancel-order-btn" class="btn pink">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <!-- Modal de Opciones de Producto -->
+  <div id="productModal" class="modal" role="dialog" aria-label="Opciones de producto" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeProduct" aria-label="Cerrar opciones">✕</button>
+      <h2>Opciones de Producto</h2>
+      <div id="product-options">
+        <h3>Tallas disponibles:</h3>
+        <div class="size-options">
+          <button class="size-btn">3-6 meses</button>
+          <button class="size-btn">6-12 meses</button>
+          <button class="size-btn">1-2 años</button>
+          <button class="size-btn">2-3 años</button>
+        </div>
+        <h3>Colores disponibles:</h3>
+        <div class="color-options">
+          <button class="color-btn" style="background-color: pink;">Rosa</button>
+          <button class="color-btn" style="background-color: blue;">Azul</button>
+          <button class="color-btn" style="background-color: green;">Verde</button>
+          <button class="color-btn" style="background-color: yellow;">Amarillo</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="addToCartBtn" class="btn blue">Agregar al carrito</button>
+        <button id="cancelProduct" class="btn pink">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content container">
+      <div class="footer-section">
+        <h4>Yvory & Ly</h4>
+        <p>Ropa infantil de calidad, suave y delicada para tu bebé. Diseñada con amor para los más pequeños.</p>
+        <p>Envíos nacionales rápidos, atención cercana y productos hechos para cuidar la piel sensible.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Ayuda</h4>
+        <a href="contact.html">Centro de ayuda</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#envios">Seguimiento de pedido</a>
+        <a href="#devoluciones">Cambios y devoluciones</a>
+        <a href="#tallas">Guía de tallas</a>
+        <a href="#soporte">Soporte en línea</a>
+      </div>
+      <div class="footer-section">
+        <h4>Productos</h4>
+        <a href="categorias.html">Niña</a>
+        <a href="categorias.html">Niño</a>
+        <a href="Tienda.html">Accesorios</a>
+        <a href="Tienda.html">Vestidos</a>
+        <a href="Tienda.html">Conjuntos</a>
+      </div>
+      <div class="footer-section">
+        <h4>Información</h4>
+        <a href="#envios">Envíos</a>
+        <a href="#devoluciones">Devoluciones</a>
+        <a href="#calidad">Calidad</a>
+        <a href="contact.html">Contacto</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <a href="#terminos">Términos de uso</a>
+        <a href="#privacidad">Política de privacidad</a>
+        <a href="#cookies">Política de cookies</a>
+        <a href="#garantia">Garantía</a>
+        <a href="#seguridad">Seguridad</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto rápido</h4>
+        <p>📞 8294825518</p>
+        <p>✉️ ayuda@yvoryly.com</p>
+        <p>🕒 Lun - Vie 9:00 - 18:00</p>
+        <div class="social-buttons">
+          <a href="https://wa.me/8294825518" target="_blank" class="btn whatsapp" aria-label="WhatsApp">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+          </a>
+          <a href="https://instagram.com/nayli_bastien" target="_blank" class="btn instagram" aria-label="Instagram">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+          </a>
+          <a href="https://maps.google.com/?q=TU+UBICACION" target="_blank" class="btn location" aria-label="Ubicación">
+            <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Ubicación">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Yvory & Ly. Todos los derechos reservados. Diseñado con ❤️ para bebés.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

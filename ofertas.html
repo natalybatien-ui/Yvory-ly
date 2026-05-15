@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niño - Yvory & Ly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pZc1e5ZxFMEfCXWFXPa8hhtyw0Q7AS2iPsOWzxNjVjKaM0Uu9IjG6NQq4SILBM7Intl7rO07FstM6s6Y3yP0hA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="indext.html" class="logo">Yvory & Ly.</a>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Navegación principal">
+      <a href="indext.html" class="nav-link">Inicio</a>
+    
+     <a href="Variedades.html"class="nav-link">Variedades</a>
+      <a href="ofertas.html" class="nav-link active">Ofertas</a>
+      <a href="informacion.html" class="nav-link">informacion</a>
+      <a href="contact.html" class="nav-link">Contacto</a>
+    </nav>
+    <div class="header-right">
+      <a href="Variedades.html" class="btn-primary header-cta">Ver Variedades
+        
+      </a>
+      <button id="btn-cart" class="icon-btn cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Abrir carrito">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cart-panel" id="cartPanel" aria-hidden="true" role="region" aria-label="Carrito de compras" tabindex="-1">
+    <button class="close" id="close-cart" aria-label="Cerrar carrito">✖</button>
+    <h4>Tu carrito</h4>
+    <table id="lista-carrito">
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="lista-carrito-body"></tbody>
+    </table>
+    <div class="cart-footer">
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <div class="cart-actions">
+        <button id="vaciar-carrito" class="btn pink">Vaciar carrito</button>
+        <button id="checkout-btn" class="btn blue">Pagar</button>
+      </div>
+    </div>
+  </div>
+
+  
+    <section class="categories container" id="coleccion">
+      <div class="section-header">
+        <span class="eyebrow">Ofertas</span>
+        <h2>Ofertas Especiales</h2>
+        <p>Descubre descuentos increíbles en nuestra colección infantil. ¡Aprovecha antes de que se agoten!</p>
+      </div>
+      <div class="categories-grid">
+        <article class="category-card">
+          <img src="images/image copy 47.png" alt="Pantalón azul">
+          <h3>Pantalones</h3>
+          <p>Modelos cómodos y flexibles para cada movimiento.</p>
+          <div class="price">
+            <del>$50</del> <span class="offer-price">$35</span>
+          </div>
+          <p class="stock">Solo quedan 5 unidades</p>
+          <button class="btn-primary agregar-carrito" data-id="pantalones" data-name="Pantalones" data-price="35" data-image="images/image copy 47.png">Agregar al carrito</button>
+        </article>
+        <article class="category-card">
+          <img src="images/image copy 48.png" alt="Conjunto deportivo">
+          <h3>Conjuntos</h3>
+          <p>Estilos deportivos con tejidos suaves.</p>
+          <div class="price">
+            <del>$70</del> <span class="offer-price">$50</span>
+          </div>
+          <p class="stock">¡Agotándose!</p>
+          <button class="btn-primary agregar-carrito" data-id="conjunto-deportivo" data-name="Conjunto deportivo" data-price="50" data-image="images/image copy 48.png">Agregar al carrito</button>
+        </article> 
+         <article class="category-card">
+          <img src="images/image copy 21.png" alt="Conjunto deportivo">
+          <h3>Conjunto</h3>
+          <p>Vestidos con tejidos suaves.</p>
+          <div class="price">
+            <del>$70</del> <span class="offer-price">$50</span>
+          </div>
+          <p class="stock">¡Agotándose!</p>
+          <button class="btn-primary agregar-carrito" data-id="conjunto-vestido" data-name="Conjunto vestido" data-price="50" data-image="images/image copy 21.png">Agregar al carrito</button>
+        </article>
+         <article class="category-card">
+          <img src="images/image copy 22.png" alt="Conjunto deportivo">
+          <h3>Vestidito</h3>
+          <p>Vestiditos con tejidos suaves.</p>
+          <div class="price">
+            <del>$70</del> <span class="offer-price">$50</span>
+          </div>
+          <p class="stock">¡Agotándose!</p>
+          <button class="btn-primary agregar-carrito" data-id="vestidito" data-name="Vestidito" data-price="50" data-image="images/image copy 22.png">Agregar al carrito</button>
+        </article>
+        <article class="category-card">
+          <img src="images/image copy 49.png" alt="Zapatos deportivos">
+          <h3>Zapatos</h3>
+          <p>Calzado antideslizante y ligero para aventuras seguras.</p>
+          <div class="price">
+            <del>$40</del> <span class="offer-price">$28</span>
+          </div>
+          <p class="stock">Disponible</p>
+          <button class="btn-primary agregar-carrito" data-id="zapatos" data-name="Zapatos" data-price="28" data-image="images/image copy 49.png">Agregar al carrito</button>
+        </article>
+        <article class="category-card">
+          <img src="images/image copy 50.png" alt="Camisa polo">
+          <h3>Camisas</h3>
+          <p>Diseños versátiles para la escuela o una salida casual.</p>
+          <div class="price">
+            <del>$30</del> <span class="offer-price">$20</span>
+          </div>
+          <p class="stock">Solo quedan 2 unidades</p>
+          <button class="btn-primary agregar-carrito" data-id="camisas" data-name="Camisas" data-price="20" data-image="images/image copy 50.png">Agregar al carrito</button>
+        </article>
+        <article class="category-card">
+          <img src="images/image copy 47.png" alt="Sudadera">
+          <h3>Sudaderas</h3>
+          <p>Abrigos cómodos para días frescos.</p>
+          <div class="price">
+            <del>$45</del> <span class="offer-price">$32</span>
+          </div>
+          <p class="stock">¡Agotándose!</p>
+          <button class="btn-primary agregar-carrito" data-id="sudadera" data-name="Sudadera" data-price="32" data-image="images/image copy 47.png">Agregar al carrito</button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-content container">
+      <div class="footer-section">
+        <h4>Yvory & Ly</h4>
+        <p>Ropa infantil cómoda, segura y con detalles dulces.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces</h4>
+        <a href="indext.html">Inicio</a>
+        <a href="categorias.html">Categorías</a>
+        <a href="ofertas.html">Ofertas</a>
+      </div>
+      <div class="footer-section">
+        <h4>Atención</h4>
+        <a href="contact.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

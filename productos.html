@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda - Yvory & Ly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pZc1e5ZxFMEfCXWFXPa8hhtyw0Q7AS2iPsOWzxNjVjKaM0Uu9IjG6NQq4SILBM7Intl7rO07FstM6s6Y3yP0hA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="indext.html" class="logo">Yvory & Ly.</a>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Navegación principal">
+      <a href="indext.html" class="nav-link">Inicio</a>
+      <a href="productos.html" class="nav-link active">Productos</a>
+     
+      <a href="ofertas.html" class="nav-link">Ofertas</a>
+      <a href="informacion.html" class="nav-link">informacion</a>
+      <a href="contact.html" class="nav-link">Contacto</a>
+    </nav>
+    <div class="header-right">
+      <a href="Tienda.html" class="btn-primary header-cta">Ver Variedades</a>
+      <button id="btn-cart" class="icon-btn cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Abrir carrito">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <header>
+    <div class="cart-panel" id="cartPanel" aria-hidden="true" role="region" aria-label="Carrito de compras" tabindex="-1">
+    <button class="close" id="close-cart" aria-label="Cerrar carrito">✖</button>
+    <h4>Tu carrito</h4>
+    <table id="lista-carrito">
+      <thead>
+        <tr>
+          <th>imagen</th>
+          <th>producto</th>
+          <th>precio</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="lista-carrito-body"></tbody>
+    </table>
+    <div class="cart-footer">
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <div class="cart-actions">
+        <button id="vaciar-carrito" class="btn pink">Vaciar carrito</button>
+        <button id="checkout-btn" class="btn blue">Pagar</button>
+      </div>
+    </div>
+  </div>
+  
+</header>
+
+
+
+  
+    
+    
+    <section class="featured-products container" id="productos-cuidado">
+      <div class="section-header">
+        <span class="eyebrow">Cuidado diario</span>
+        <h2>Productos de shampoo, crema y aceite</h2>
+        <p>Todo lo necesario para la higiene y el cuidado diario del bebé en un solo lugar.</p>
+      </div>
+      <div class="products-grid">
+        <article class="product-card">
+          <img src="images/image copy 25.png" alt="Shampoo diario para bebé">
+          <h3>Shampoo suave</h3>
+          <p>Fórmula sin lágrimas, ideal para uso diario.</p>
+          <p class="price">$250</p>
+          <div class="product-actions">
+            <button class="btn-add-cart" data-product="shampoo">Agregar al carrito</button>
+            <button class="btn-options" data-product="shampoo">Ver más</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/image copy 26.png" alt="Crema hidratante para bebé">
+          <h3>Crema hidratante</h3>
+          <p>Protege y suaviza la piel después del baño.</p>
+          <p class="price">$220</p>
+          <div class="product-actions">
+            <button class="btn-add-cart" data-product="crema">Agregar al carrito</button>
+            <button class="btn-options" data-product="crema">Ver más</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/image copy 27.png" alt="Aceite corporal para bebé">
+          <h3>Aceite corporal</h3>
+          <p>Nutre profundamente y protege la barrera natural.</p>
+          <p class="price">$200</p>
+          <div class="product-actions">
+            <button class="btn-add-cart" data-product="aceite">Agregar al carrito</button>
+            <button class="btn-options" data-product="aceite">Ver más</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="featured-products container">
+    <div class="section-header">
+      <span class="eyebrow">Favoritos</span>
+      <h2>Productos más pedidos</h2>
+      <p>Las piezas perfectas para regalar o vestir cada día con comodidad.</p>
+    </div>
+    <div class="products-grid">
+      <article class="product-card">
+        <img src="images/image copy 61.png" alt="Conjunto rosa">
+        <h3>Conjunto </h3>
+        <p class="price">$850</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="rosa">Agregar al carrito</button>
+          <button class="btn-options" data-product="rosa">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 64.png" alt="Enterizo azul">
+        <h3>Enterizo </h3>
+        <p class="price">$720</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="azul">Agregar al carrito</button>
+          <button class="btn-options" data-product="azul">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 65.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 81.png" alt="Vestido floral">
+        <h3>Tenis comodos</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 82.png" alt="Vestido floral">
+        <h3>Tenis comodo</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 83.png" alt="Cuna">
+        <h3>Cuna perfecta para tu bebe</h3>
+        <p class="price">$5000</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 80.png" alt="Carrito rosado">
+        <h3>Carrito rosado</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 88.png" alt="Vestido floral">
+        <h3>pantalon </h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+       <article class="product-card">
+        <img src="images/image copy 24.png" alt="Vestido floral">
+        <h3>Vestidos </h3>
+        <p class="price">$500</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+       <article class="product-card">
+        <img src="images/image copy 25.png" alt="Vestido floral">
+        <h3>Vestido</h3>
+        <p class="price">$700</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 67.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 68.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>    
+      
+      <article class="product-card">
+        <img src="images/image copy 20.png" alt="Vestido floral">
+       <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+<article class="product-card">
+        <img src="images/image copy 21.png" alt="Vestido floral">
+       <h3>Vestido</h3>
+        <p class="price">$900</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="images/image copy 22.png" alt="Vestido floral">
+       <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+
+ <article class="product-card">
+        <img src="images/image copy 88.png" alt="Vestido floral">
+        <h3>Vestido floral</h3>
+        <p class="price">$980</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" data-product="floral">Agregar al carrito</button>
+          <button class="btn-options" data-product="floral">Ver más</button>
+        </div>
+      </article>
+
+     
+
+    </div>
+  </section>
+
+  <div id="productModal" class="modal" role="dialog" aria-label="Opciones de producto" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeProduct" aria-label="Cerrar opciones">✕</button>
+      <h2>Opciones de Producto</h2>
+      <div id="product-options">
+        <h3>Tallas disponibles:</h3>
+        <div class="size-options">
+          <button class="size-btn">3-6 meses</button>
+          <button class="size-btn">6-12 meses</button>
+          <button class="size-btn">1-2 años</button>
+          <button class="size-btn">2-3 años</button>
+        </div>
+        <h3>Colores disponibles:</h3>
+        <div class="color-options">
+          <button class="color-btn" style="background-color: pink;">Rosa</button>
+          <button class="color-btn" style="background-color: blue;">Azul</button>
+          <button class="color-btn" style="background-color: green;">Verde</button>
+          <button class="color-btn" style="background-color: yellow;">Amarillo</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="addToCartBtn" class="btn blue">Agregar al carrito</button>
+        <button id="cancelProduct" class="btn pink">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-content container">
+      <div class="footer-section">
+        <h4>Yvory & Ly</h4>
+        <p>Accesorios delicados y prácticos para el mundo infantil.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces rápidos</h4>
+        <a href="indext.html">Inicio</a>
+        <a href="categorias.html">Categorías</a>
+        <a href="ofertas.html">Ofertas</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <a href="contact.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

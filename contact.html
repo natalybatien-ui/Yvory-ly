@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Yvory & Ly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pZc1e5ZxFMEfCXWFXPa8hhtyw0Q7AS2iPsOWzxNjVjKaM0Uu9IjG6NQq4SILBM7Intl7rO07FstM6s6Y3yP0hA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="indext.html" class="logo">Yvory & Ly.</a>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Navegación principal">
+      <a href="indext.html" class="nav-link">Inicio</a>
+      <a href="Variedades.html" class="nav-link">variedades</a>
+     
+      <a href="ofertas.html" class="nav-link">Ofertas</a>
+      <a href="informacion.html" class="nav-link">Información</a>
+      <a href="contact.html" class="nav-link active">Contacto</a>
+    </nav>
+    <div class="header-right">
+      <a href="Variedades.html" class="btn-primary header-cta">Variedades</a>
+      <button id="btn-cart" class="icon-btn cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Abrir carrito">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+ 
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content container">
+        <div class="hero-txt">
+          <span class="eyebrow">Contacto</span>
+          <h1>Habla con nosotros</h1>
+          <p>Estamos aquí para ayudarte con tus pedidos, devoluciones y consultas de estilo. Escríbenos y te responderemos rápido.</p>
+          <div class="hero-actions">
+            <a href="informacion.html" class="btn-primary">Ver información</a>
+            <a href="#formulario" class="btn-secondary">Enviar mensaje</a>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    <section class="categories container" id="info-contacto">
+      <div class="section-header">
+        <span class="eyebrow">Atención al cliente</span>
+        <h2>Estamos listos para ayudarte</h2>
+        <p>Elige la forma más cómoda de comunicarte con nuestro equipo: WhatsApp, correo, teléfono o visitando nuestra tienda.</p>
+      </div>
+      <div class="categories-grid">
+        <article class="category-card">
+          <i class="fas fa-phone fa-2x" style="color:#d16b9b;margin-bottom:1rem"></i>
+          <h3>Teléfono</h3>
+          <p><strong>+829-482-5518</strong></p>
+          <p>Lunes a sábado de 9:00 a 18:00.</p>
+        </article>
+        <article class="category-card">
+          <i class="fas fa-envelope fa-2x" style="color:#6b88e3;margin-bottom:1rem"></i>
+          <h3>Correo</h3>
+          <p><strong>hola@YvoryLy.com</strong></p>
+          <p>Respuestas en menos de 24 horas.</p>
+        </article>
+        <article class="category-card">
+          <i class="fab fa-whatsapp fa-2x" style="color:#25D366;margin-bottom:1rem"></i>
+          <h3>WhatsApp</h3>
+          <p><strong>+1 829-482-5518</strong></p>
+          <p>Chatea directamente con nuestro equipo.</p>
+        </article>
+        <article class="category-card">
+          <i class="fas fa-map-marker-alt fa-2x" style="color:#f9b24b;margin-bottom:1rem"></i>
+          <h3>Dirección</h3>
+          <p>Av. Ejemplo 123, Ciudad</p>
+          <p>Visítanos en horario de atención.</p>
+        </article>
+      </div>
+    </section>
+    <section class="categories container">
+      <div class="section-header">
+        <span class="eyebrow">Conexiones rápidas</span>
+        <h2>Enlaces directos</h2>
+        <p>Usa estos accesos rápidos para escribirnos por WhatsApp, ver nuestro Instagram o encontrar nuestra ubicación.</p>
+      </div>
+      <div class="categories-grid">
+        <article class="category-card contact-action-card">
+          <a href="https://wa.me/18294825518" target="_blank" class="contact-link">
+            <i class="fab fa-whatsapp fa-2x"></i>
+            <h3>WhatsApp</h3>
+            <p>API directa para chat instantáneo.</p>
+            <span class="contact-url">https://wa.me/8294825518</span>
+          </a>
+        </article>
+        <article class="category-card contact-action-card">
+          <a href="https://www.instagram.com/nayli_bastien" target="_blank" class="contact-link">
+            <i class="fab fa-instagram fa-2x"></i>
+            <h3>Instagram</h3>
+            <p>API de perfil para ver fotos y novedades.</p>
+            <span class="contact-url">instagram.com/nayli_bastien</span>
+          </a>
+        </article>
+        <article class="category-card contact-action-card">
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Ejemplo+123,+Ciudad" target="_blank" class="contact-link">
+            <i class="fas fa-map-marker-alt fa-2x"></i>
+            <h3>Ubicación</h3>
+            <p>Enlace directo a Google Maps.</p>
+            <span class="contact-url">maps.google.com</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section class="info-section container" id="formulario">
+      <div class="section-header">
+        <span class="eyebrow">Escríbenos</span>
+        <h2>Envía un mensaje</h2>
+        <p>Completa el formulario y te contactaremos para ayudarte con tu pedido o consulta.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <form action="mailto:hola@YvoryLy.com" method="post" enctype="text/plain">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required>
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" required>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            <button type="submit" class="btn-primary">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-content container">
+      <div class="footer-section">
+        <h4>Yvory & Ly</h4>
+        <p>Contáctanos para recibir ayuda personalizada con tus pedidos y productos.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces rápidos</h4>
+        <a href="indext.html">Inicio</a>
+        <a href="Variedades.html">variedades</a>
+       
+      </div>
+      <div class="footer-section">
+        <h4>Soporte</h4>
+        <a href="mailto:hola@YvoryLy.com">hola@YvoryLy.com</a>
+        <a href="https://wa.me/18294825518" target="_blank">WhatsApp</a>
+        <a href="https://www.instagram.com/nayli_bastien" target="_blank">Instagram</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Ejemplo+123,+Ciudad" target="_blank">Ubicación</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
